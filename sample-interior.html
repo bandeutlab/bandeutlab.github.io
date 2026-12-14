@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바른인테리어 | 반듯랩 제작 샘플</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f2f4f6; --card:#fff; --text:#191f28; --sub:#4e5968; --muted:#8b95a1; --line:#e5e8eb;
+    --primary:#0ca678; --primary-soft:#e6fcf5; --primary-dark:#087f5b;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#e9ecef;color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  .app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));box-shadow:0 0 40px rgba(0,0,0,.06)}
+  a{color:inherit;text-decoration:none}
+
+  .sample{background:var(--text);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:8px 16px}
+  .sample b{color:#63e6be}
+
+  header.top{position:sticky;top:0;z-index:10;background:rgba(242,244,246,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.5px}
+  .logo span{color:var(--primary)}
+  .top-cta{font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:7px 12px;border-radius:999px}
+
+  .hero{padding:28px 24px 28px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-size:32px;line-height:1.3;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+  .hero p{font-size:16px;color:var(--sub)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+  .stat{background:#fff;border-radius:18px;padding:18px 8px;text-align:center}
+  .stat b{display:block;font-size:22px;font-weight:800;color:var(--primary);letter-spacing:-.5px}
+  .stat span{font-size:12px;color:var(--muted);font-weight:600}
+
+  nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 20px 8px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs a{flex:none;font-size:14px;font-weight:700;color:var(--sub);background:#fff;padding:10px 16px;border-radius:999px}
+
+  section{padding:36px 20px 8px}
+  .sec-title{font-size:24px;font-weight:800;letter-spacing:-.7px;line-height:1.35;margin:0 4px 6px}
+  .sec-desc{font-size:15px;color:var(--muted);margin:0 4px 20px}
+  .card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:12px}
+
+  /* 시공 사례 */
+  .filter{display:flex;gap:6px;margin:0 0 14px}
+  .filter button{font-family:inherit;border:none;cursor:pointer;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;background:#fff;color:var(--sub)}
+  .filter button.on{background:var(--text);color:#fff}
+  .case{padding:0;overflow:hidden}
+  .ba{display:grid;grid-template-columns:1fr 1fr;height:170px;position:relative}
+  .ba div{display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:800;color:#fff}
+  .ba div span{background:rgba(0,0,0,.35);padding:4px 8px;border-radius:8px}
+  .ba .before{background:linear-gradient(160deg,#adb5bd,#868e96)}
+  .ba::after{content:"→";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--text);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+  .case-body{padding:20px 22px 22px}
+  .case-body h3{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .case-body p{font-size:14px;color:var(--sub);margin-bottom:12px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:700;color:var(--sub);background:var(--bg);padding:6px 10px;border-radius:8px}
+  .tag.g{color:var(--primary-dark);background:var(--primary-soft)}
+
+  /* 견적 */
+  .calc label{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:10px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:4px;border-radius:14px;margin-bottom:22px}
+  .seg button{font-family:inherit;border:none;cursor:pointer;font-size:14px;font-weight:700;padding:11px 0;border-radius:11px;background:transparent;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .range-head{display:flex;justify-content:space-between;align-items:baseline}
+  .range-head b{font-size:20px;font-weight:800}
+  input[type=range]{width:100%;margin:10px 0 22px;accent-color:var(--primary);height:28px}
+  .result{background:var(--primary-soft);border-radius:18px;padding:20px;text-align:center}
+  .result span{font-size:13px;font-weight:700;color:var(--primary-dark)}
+  .result b{display:block;font-size:26px;font-weight:800;letter-spacing:-.6px;margin-top:4px}
+  .small{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+  .price-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .price-row:last-child{border-bottom:none}
+  .price-row span:first-child{color:var(--sub)}
+  .price-row span:last-child{font-weight:700}
+  .free{display:flex;gap:12px;align-items:center}
+  .free-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .free b{display:block;font-size:16px;margin-bottom:2px}
+  .free p{font-size:14px;color:var(--sub)}
+
+  /* 과정 */
+  .steps{position:relative}
+  .step{display:flex;gap:16px;position:relative;padding-bottom:26px}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:17px;top:38px;bottom:4px;width:2px;background:var(--line)}
+  .step:last-child::before{display:none}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .step h3{font-size:16px;font-weight:800;margin:6px 0 4px}
+  .step p{font-size:14px;color:var(--sub)}
+  .step .when{display:inline-block;font-size:12px;font-weight:700;color:var(--primary-dark);background:var(--primary-soft);padding:3px 8px;border-radius:6px;margin-top:8px}
+
+  .promise{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .promise div{background:#fff;border-radius:18px;padding:18px}
+  .promise b{display:block;font-size:15px;margin:8px 0 2px}
+  .promise p{font-size:13px;color:var(--muted)}
+  .promise .e{font-size:24px}
+
+  footer{padding:32px 24px;font-size:12px;color:var(--muted);line-height:1.7}
+
+  .bottom{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(242,244,246,0));display:flex;gap:8px;z-index:20}
+  .bottom a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:16px;font-size:17px;font-weight:700;transition:transform .1s}
+  .bottom a:active{transform:scale(.97)}
+  .bottom .sub{flex:0 0 36%;background:#fff;color:var(--text)}
+  .bottom .main{background:var(--primary);color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sample">🛠 <b>반듯랩 제작 샘플</b> · 실제 업체가 아닌 가상의 예시 페이지예요</div>
+
+  <header class="top">
+    <div class="logo"><span>바른</span>인테리어</div>
+    <a class="top-cta" href="#estimate">무료 견적</a>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">아파트 · 상가 리모델링</span>
+    <h1>살면서 고치기 어려운 집,<br>처음부터 바르게<br>지어드릴게요</h1>
+    <p>상담부터 사후관리까지 한 담당자가 끝까지 책임져요.</p>
+    <div class="stats">
+      <div class="stat"><b>1,200+</b><span>누적 시공</span></div>
+      <div class="stat"><b>4.9</b><span>고객 만족도</span></div>
+      <div class="stat"><b>2년</b><span>무상 A/S</span></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <a href="#cases">시공 사례</a>
+    <a href="#estimate">견적 안내</a>
+    <a href="#process">시공 과정</a>
+  </nav>
+
+  <section id="cases">
+    <h2 class="sec-title">이렇게 바뀌었어요</h2>
+    <p class="sec-desc">최근 완료한 시공 사례예요</p>
+
+    <div class="filter" id="filter">
+      <button class="on" data-f="all">전체</button>
+      <button data-f="apt">아파트</button>
+      <button data-f="part">부분 시공</button>
+      <button data-f="shop">상가</button>
+    </div>
+
+    <div class="card case" data-type="apt">
+      <div class="ba"><div class="before"><span>BEFORE</span></div><div style="background:linear-gradient(160deg,#f8f0e3,#d8c3a5)"><span>AFTER</span></div></div>
+      <div class="case-body">
+        <h3>둔산동 32평 아파트 전체 리모델링</h3>
+        <p>20년 된 체리색 몰딩을 걷어내고, 밝은 우드톤으로 넓어 보이게 바꿨어요.</p>
+        <div class="tags"><span class="tag g">전체 시공</span><span class="tag">32평</span><span class="tag">공사 5주</span><span class="tag">약 5,800만 원</span></div>
+      </div>
+    </div>
+    <div class="card case" data-type="part">
+      <div class="ba"><div class="before"><span>BEFORE</span></div><div style="background:linear-gradient(160deg,#e7f5ff,#a5d8ff)"><span>AFTER</span></div></div>
+      <div class="case-body">
+        <h3>노은동 욕실 2곳 리모델링</h3>
+        <p>오래된 타일과 욕조를 철거하고 건식 세면대와 샤워부스로 바꿨어요.</p>
+        <div class="tags"><span class="tag g">욕실</span><span class="tag">2곳</span><span class="tag">공사 6일</span><span class="tag">약 780만 원</span></div>
+      </div>
+    </div>
+    <div class="card case" data-type="part">
+      <div class="ba"><div class="before"><span>BEFORE</span></div><div style="background:linear-gradient(160deg,#fff,#dee2e6)"><span>AFTER</span></div></div>
+      <div class="case-body">
+        <h3>관평동 주방 · 거실 부분 시공</h3>
+        <p>ㄱ자 주방을 대면형 아일랜드로 바꾸고 거실 도배·바닥을 새로 했어요.</p>
+        <div class="tags"><span class="tag g">주방</span><span class="tag">거실</span><span class="tag">공사 2주</span><span class="tag">약 1,900만 원</span></div>
+      </div>
+    </div>
+    <div class="card case" data-type="shop">
+      <div class="ba"><div class="before"><span>BEFORE</span></div><div style="background:linear-gradient(160deg,#ebfbee,#8ce99a)"><span>AFTER</span></div></div>
+      <div class="case-body">
+        <h3>봉명동 18평 카페 인테리어</h3>
+        <p>식물과 원목을 살린 따뜻한 분위기의 카페로 오픈 일정에 맞춰 완공했어요.</p>
+        <div class="tags"><span class="tag g">상가</span><span class="tag">18평</span><span class="tag">공사 3주</span><span class="tag">약 3,200만 원</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estimate">
+    <h2 class="sec-title">우리 집은 얼마쯤<br>들까요?</h2>
+    <p class="sec-desc">평수와 범위만 고르면 대략적인 금액을 알려드려요</p>
+
+    <div class="card calc">
+      <label>시공 범위</label>
+      <div class="seg" id="seg">
+        <button class="on" data-p="180">전체</button>
+        <button data-p="110">기본</button>
+        <button data-p="60">도배·바닥</button>
+      </div>
+      <div class="range-head"><label style="margin:0">평수</label><b id="pyeongLabel">32평</b></div>
+      <input type="range" id="pyeong" min="10" max="60" value="32" aria-label="평수">
+      <div class="result">
+        <span>예상 시공 비용</span>
+        <b id="estimate-result">약 5,760만 원</b>
+      </div>
+      <p class="small">* 평당 단가 기준 예시 금액이에요. 자재 등급과 현장 상태에 따라 달라질 수 있어 정확한 금액은 현장 실측 후 안내해 드려요.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:6px">평당 기준 단가</h3>
+      <div class="price-row"><span>전체 리모델링</span><span>평당 170~190만 원</span></div>
+      <div class="price-row"><span>기본 (주방·욕실 제외)</span><span>평당 100~120만 원</span></div>
+      <div class="price-row"><span>도배 · 바닥만</span><span>평당 50~70만 원</span></div>
+      <div class="price-row"><span>욕실 1곳</span><span>350만 원부터</span></div>
+    </div>
+
+    <div class="card free">
+      <div class="free-ic">📐</div>
+      <div><b>현장 실측과 견적서는 무료예요</b><p>방문 후 3일 안에 항목별 상세 견적서를 보내드려요.</p></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <h2 class="sec-title">이렇게 진행돼요</h2>
+    <p class="sec-desc">상담부터 입주까지 6단계로 안내해 드려요</p>
+
+    <div class="card steps">
+      <div class="step"><div class="num">1</div><div><h3>상담 신청</h3><p>전화나 문자로 원하시는 공사 범위와 일정을 알려주세요.</p><span class="when">당일</span></div></div>
+      <div class="step"><div class="num">2</div><div><h3>현장 실측</h3><p>담당 실장이 직접 방문해 구조와 설비 상태를 꼼꼼히 확인해요.</p><span class="when">1~3일</span></div></div>
+      <div class="step"><div class="num">3</div><div><h3>디자인 · 견적 확정</h3><p>도면과 자재 샘플을 보며 함께 고르고, 항목별 견적을 확정해요.</p><span class="when">1~2주</span></div></div>
+      <div class="step"><div class="num">4</div><div><h3>계약</h3><p>공정표와 금액, A/S 조건을 계약서에 모두 적어드려요.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>시공</h3><p>매일 작업 사진과 진행 상황을 카톡으로 공유해 드려요.</p><span class="when">평균 3~5주</span></div></div>
+      <div class="step"><div class="num">6</div><div><h3>완공 · 사후관리</h3><p>함께 점검하며 마무리하고, 2년 동안 무상으로 A/S 해드려요.</p></div></div>
+    </div>
+
+    <div class="promise">
+      <div><span class="e">💬</span><b>매일 진행 공유</b><p>현장 사진을 매일 보내드려요</p></div>
+      <div><span class="e">🧾</span><b>추가금 없는 견적</b><p>계약 후 임의 추가 비용 없어요</p></div>
+      <div><span class="e">🧹</span><b>입주 청소 포함</b><p>공사 후 청소까지 끝내드려요</p></div>
+      <div><span class="e">🛡</span><b>2년 무상 A/S</b><p>하자는 끝까지 책임져요</p></div>
+    </div>
+  </section>
+
+  <footer>
+    바른인테리어 (가상 업체)<br>
+    본 페이지는 반듯랩이 제작한 포트폴리오용 샘플이며,<br>상호·사례·금액·연락처는 모두 가상입니다.
+  </footer>
+
+  <div class="bottom">
+    <a class="sub" href="sms:0100000000?body=바른인테리어 견적 문의드려요">💬 문자 문의</a>
+    <a class="main" href="tel:0420000000">📞 무료 상담 전화</a>
+  </div>
+</div>
+
+<script>
+  // 시공 사례 필터
+  document.getElementById('filter').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#filter button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.case').forEach(c => c.style.display = (f === 'all' || c.dataset.type === f) ? '' : 'none');
+  });
+
+  // 견적 계산기
+  const seg = document.getElementById('seg');
+  const range = document.getElementById('pyeong');
+  let unit = 180;
+  function calc(){
+    const p = +range.value;
+    document.getElementById('pyeongLabel').textContent = p + '평';
+    document.getElementById('estimate-result').textContent = '약 ' + (p * unit).toLocaleString('ko-KR') + '만 원';
+  }
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    unit = +b.dataset.p; calc();
+  });
+  range.addEventListener('input', calc);
+  calc();
+</script>
+</body>
+</html>

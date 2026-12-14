@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 한상차림 | 반듯랩 제작 샘플</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f2f4f6; --card:#fff; --text:#191f28; --sub:#4e5968; --muted:#8b95a1; --line:#e5e8eb;
+    --primary:#e8590c; --primary-soft:#fff4e6; --primary-dark:#c2410c;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#e9ecef;color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  .app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));box-shadow:0 0 40px rgba(0,0,0,.06)}
+  a{color:inherit;text-decoration:none}
+
+  .sample{background:var(--text);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:8px 16px;letter-spacing:-.2px}
+  .sample b{color:#ffc078}
+
+  header.top{position:sticky;top:0;z-index:10;background:rgba(242,244,246,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.5px}
+  .logo span{color:var(--primary)}
+  .status{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;color:var(--sub)}
+  .status.open{background:#ebfbee;color:#2b8a3e}
+  .status.closed{background:#fff5f5;color:#e03131}
+
+  .hero{padding:28px 24px 32px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-size:32px;line-height:1.3;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+  .hero p{font-size:16px;color:var(--sub);letter-spacing:-.3px}
+  .hero-visual{margin-top:24px;height:200px;border-radius:var(--radius);background:linear-gradient(135deg,#ffd8a8 0%,#ffa94d 55%,#e8590c 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:84px}
+  .hero-visual::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .chip{font-size:13px;font-weight:600;background:#fff;color:var(--sub);padding:8px 12px;border-radius:12px}
+
+  nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 20px 8px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs a{flex:none;font-size:14px;font-weight:700;color:var(--sub);background:#fff;padding:10px 16px;border-radius:999px}
+
+  section{padding:36px 20px 8px}
+  .sec-title{font-size:24px;font-weight:800;letter-spacing:-.7px;line-height:1.35;margin:0 4px 6px}
+  .sec-desc{font-size:15px;color:var(--muted);margin:0 4px 20px}
+  .card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:12px}
+
+  .sig{display:flex;gap:16px;align-items:center}
+  .sig-img{flex:none;width:84px;height:84px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:42px}
+  .sig h3{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:4px}
+  .sig p{font-size:14px;color:var(--sub);margin-bottom:6px}
+  .sig .price{font-size:16px;font-weight:800;color:var(--primary)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--primary);padding:3px 8px;border-radius:6px;margin-bottom:6px}
+
+  .menu-group h3{font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+  .menu-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .menu-row:last-child{border-bottom:none}
+  .menu-row .name small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .menu-row .won{font-weight:700;white-space:nowrap;margin-left:12px}
+
+  .hours-row{display:flex;justify-content:space-between;padding:12px 0;font-size:15px;border-bottom:1px solid var(--line)}
+  .hours-row:last-of-type{border-bottom:none}
+  .hours-row span:first-child{color:var(--sub)}
+  .hours-row span:last-child{font-weight:700}
+  .hours-row.today{background:var(--primary-soft);margin:0 -12px;padding:12px;border-radius:12px;border-bottom:none}
+  .note{margin-top:14px;font-size:14px;color:var(--sub);background:var(--bg);border-radius:14px;padding:14px 16px}
+
+  .map{height:180px;border-radius:18px;background:
+      linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),
+      linear-gradient(0deg,transparent 44%,#fff 44%,#fff 52%,transparent 52%),
+      linear-gradient(20deg,transparent 70%,#d0ebff 70%,#d0ebff 78%,transparent 78%),
+      #e9ecef;position:relative;margin-bottom:18px}
+  .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);background:var(--primary);color:#fff;font-size:13px;font-weight:800;padding:8px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(232,89,12,.35)}
+  .pin::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--primary);border-bottom:0}
+  .addr{font-size:17px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+  .addr-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .way{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .way-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .way b{display:block;font-size:15px;margin-bottom:2px}
+  .way p{font-size:14px;color:var(--sub)}
+  .btn-ghost{display:block;text-align:center;margin-top:8px;padding:15px;border-radius:16px;background:var(--bg);font-weight:700;font-size:15px;color:var(--sub);border:none;width:100%;font-family:inherit;cursor:pointer}
+
+  footer{padding:32px 24px;font-size:12px;color:var(--muted);line-height:1.7}
+
+  .bottom{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(242,244,246,0));display:flex;gap:8px;z-index:20}
+  .bottom a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:16px;font-size:17px;font-weight:700;transition:transform .1s}
+  .bottom a:active{transform:scale(.97)}
+  .bottom .sub{flex:0 0 34%;background:#fff;color:var(--text)}
+  .bottom .main{background:var(--primary);color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sample">🛠 <b>반듯랩 제작 샘플</b> · 실제 업체가 아닌 가상의 예시 페이지예요</div>
+
+  <header class="top">
+    <div class="logo">대전 <span>한상차림</span></div>
+    <div class="status" id="status">영업 확인 중</div>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">둔산동 집밥 한정식</span>
+    <h1>정성껏 차린 한 상,<br>오늘 점심은 여기서 드세요</h1>
+    <p>매일 아침 직접 무친 나물과 갓 지은 솥밥으로<br>든든한 한 끼를 차려드려요.</p>
+    <div class="hero-visual">🍚</div>
+    <div class="chips">
+      <span class="chip">🚗 주차 가능</span>
+      <span class="chip">👨‍👩‍👧 단체석 24석</span>
+      <span class="chip">🥡 포장 가능</span>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <a href="#signature">대표 메뉴</a>
+    <a href="#menu">메뉴·가격</a>
+    <a href="#hours">영업시간</a>
+    <a href="#location">오시는 길</a>
+  </nav>
+
+  <section id="signature">
+    <h2 class="sec-title">이건 꼭 드셔보세요</h2>
+    <p class="sec-desc">손님들이 가장 많이 찾는 대표 메뉴예요</p>
+
+    <div class="card sig">
+      <div class="sig-img" style="background:#fff4e6">🍲</div>
+      <div>
+        <span class="badge">BEST</span>
+        <h3>한상차림 정식</h3>
+        <p>된장찌개, 제육볶음, 생선구이에 나물 8찬까지</p>
+        <div class="price">13,000원</div>
+      </div>
+    </div>
+    <div class="card sig">
+      <div class="sig-img" style="background:#fff9db">🥘</div>
+      <div>
+        <h3>돌솥 영양밥 정식</h3>
+        <p>대추·밤·은행 넣고 바로 지은 솥밥과 누룽지</p>
+        <div class="price">15,000원</div>
+      </div>
+    </div>
+    <div class="card sig">
+      <div class="sig-img" style="background:#ffe3e3">🥩</div>
+      <div>
+        <h3>떡갈비 한상</h3>
+        <p>손으로 다져 구운 떡갈비 2장과 정식 반찬</p>
+        <div class="price">17,000원</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2 class="sec-title">메뉴와 가격</h2>
+    <p class="sec-desc">모든 정식에는 공깃밥과 기본 반찬이 함께 나와요</p>
+
+    <div class="card menu-group">
+      <h3>🍚 식사</h3>
+      <div class="menu-row"><span class="name">한상차림 정식<small>찌개·제육·생선구이·나물 8찬</small></span><span class="won">13,000원</span></div>
+      <div class="menu-row"><span class="name">돌솥 영양밥 정식</span><span class="won">15,000원</span></div>
+      <div class="menu-row"><span class="name">떡갈비 한상</span><span class="won">17,000원</span></div>
+      <div class="menu-row"><span class="name">청국장 정식</span><span class="won">11,000원</span></div>
+      <div class="menu-row"><span class="name">김치찌개 정식</span><span class="won">10,000원</span></div>
+    </div>
+    <div class="card menu-group">
+      <h3>🍶 요리 (2~3인)</h3>
+      <div class="menu-row"><span class="name">보쌈 수육<small>직접 담근 무김치와 함께</small></span><span class="won">35,000원</span></div>
+      <div class="menu-row"><span class="name">해물파전</span><span class="won">18,000원</span></div>
+      <div class="menu-row"><span class="name">도토리묵 무침</span><span class="won">15,000원</span></div>
+    </div>
+    <div class="card menu-group">
+      <h3>🥤 음료·주류</h3>
+      <div class="menu-row"><span class="name">식혜 (직접 만든)</span><span class="won">3,000원</span></div>
+      <div class="menu-row"><span class="name">음료수</span><span class="won">2,000원</span></div>
+      <div class="menu-row"><span class="name">막걸리 · 소주 · 맥주</span><span class="won">5,000원</span></div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <h2 class="sec-title">영업시간</h2>
+    <p class="sec-desc">오늘 날짜는 주황색으로 표시돼요</p>
+    <div class="card">
+      <div class="hours-row" data-day="1"><span>월요일</span><span>11:00 – 21:00</span></div>
+      <div class="hours-row" data-day="2"><span>화요일</span><span>11:00 – 21:00</span></div>
+      <div class="hours-row" data-day="3"><span>수요일</span><span>11:00 – 21:00</span></div>
+      <div class="hours-row" data-day="4"><span>목요일</span><span>11:00 – 21:00</span></div>
+      <div class="hours-row" data-day="5"><span>금요일</span><span>11:00 – 21:00</span></div>
+      <div class="hours-row" data-day="6"><span>토요일</span><span>11:00 – 20:00</span></div>
+      <div class="hours-row" data-day="0"><span>일요일</span><span style="color:#e03131">정기 휴무</span></div>
+      <div class="note">⏰ 브레이크 타임 15:00 – 17:00<br>🍽 라스트 오더는 마감 30분 전이에요</div>
+    </div>
+  </section>
+
+  <section id="location">
+    <h2 class="sec-title">찾아오시는 길</h2>
+    <p class="sec-desc">둔산동 먹자골목 초입에 있어요</p>
+    <div class="card">
+      <div class="map"><div class="pin">📍 대전 한상차림</div></div>
+      <div class="addr">대전 서구 둔산로 000, 1층</div>
+      <div class="addr-sub">샘플용 가상 주소예요</div>
+      <div class="way"><div class="way-ic">🚇</div><div><b>지하철</b><p>1호선 시청역 3번 출구에서 걸어서 5분</p></div></div>
+      <div class="way"><div class="way-ic">🚌</div><div><b>버스</b><p>둔산동 정류장 하차 후 길 건너 바로</p></div></div>
+      <div class="way"><div class="way-ic">🅿️</div><div><b>주차</b><p>건물 뒤편 전용 주차장 10대 · 2시간 무료</p></div></div>
+      <button class="btn-ghost" onclick="copyAddr(this)">주소 복사하기</button>
+    </div>
+  </section>
+
+  <footer>
+    대전 한상차림 (가상 업체)<br>
+    본 페이지는 반듯랩이 제작한 포트폴리오용 샘플이며,<br>상호·주소·연락처·메뉴는 모두 가상입니다.
+  </footer>
+
+  <div class="bottom">
+    <a class="sub" href="#location">📍 길찾기</a>
+    <a class="main" href="tel:0420000000">📞 전화로 예약하기</a>
+  </div>
+</div>
+
+<script>
+  // 오늘 요일 강조 + 영업 상태 표시
+  (function(){
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours()*60 + now.getMinutes();
+    const row = document.querySelector('.hours-row[data-day="'+day+'"]');
+    if(row) row.classList.add('today');
+    const close = day === 6 ? 20*60 : 21*60;
+    const el = document.getElementById('status');
+    let open = false, label = '영업 종료';
+    if(day === 0){ label = '오늘 휴무'; }
+    else if(mins >= 11*60 && mins < 15*60){ open = true; label = '영업 중'; }
+    else if(mins >= 15*60 && mins < 17*60){ label = '브레이크 타임'; }
+    else if(mins >= 17*60 && mins < close){ open = true; label = '영업 중'; }
+    el.textContent = label;
+    el.classList.add(open ? 'open' : 'closed');
+  })();
+
+  function copyAddr(btn){
+    const text = '대전 서구 둔산로 000, 1층';
+    const done = () => { btn.textContent = '복사했어요 ✓'; setTimeout(()=>btn.textContent='주소 복사하기',1600); };
+    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(done).catch(done); } else { done(); }
+  }
+</script>
+</body>
+</html>
