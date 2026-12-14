@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>반듯랩 | 반듯하게 만드는 홈페이지</title>
+<meta name="description" content="반듯랩은 작은 가게와 회사를 위한 홈페이지·랜딩페이지 제작과 유지보수를 해드려요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --blue:#3182F6; --blue-dark:#1B64DA; --blue-bg:#E8F3FF;
+    --text:#191F28; --text2:#4E5968; --text3:#8B95A1;
+    --line:#E5E8EB; --bg:#F2F4F6; --card:#F9FAFB; --white:#fff;
+    --green:#03B26C; --orange:#FE9800;
+    --radius:20px; --pad:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--text);background:var(--bg);line-height:1.6;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+
+  /* 모바일 폭 중심 프레임 */
+  .app{
+    max-width:480px;margin:0 auto;background:var(--white);min-height:100vh;
+    position:relative;padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:520px){
+    body{padding:24px 0}
+    .app{border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.06);overflow:hidden;min-height:auto}
+  }
+
+  /* 상단 바 */
+  .topbar{
+    position:sticky;top:0;z-index:20;height:56px;padding:0 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .2s;
+  }
+  .topbar.scrolled{border-color:var(--line)}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+  .logo-mark{
+    width:28px;height:28px;border-radius:9px;background:var(--blue);
+    display:grid;place-items:center;
+  }
+  .logo-mark span{display:block;width:12px;height:3px;background:#fff;border-radius:2px;box-shadow:0 -5px 0 #fff,0 5px 0 #fff}
+  .topbar .link{font-size:14px;font-weight:600;color:var(--blue);padding:8px 12px;border-radius:10px;background:var(--blue-bg)}
+
+  section{padding:48px var(--pad)}
+  .divider{height:12px;background:var(--bg)}
+  .eyebrow{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px}
+  h1{font-size:32px;line-height:1.35;font-weight:800;letter-spacing:-.8px}
+  h2{font-size:26px;line-height:1.4;font-weight:800;letter-spacing:-.6px}
+  .lead{font-size:17px;color:var(--text2);margin-top:14px}
+  .sub{font-size:16px;color:var(--text2);margin-top:10px}
+
+  .note{
+    display:flex;gap:8px;align-items:flex-start;margin-top:20px;padding:12px 14px;
+    background:#FFF8E6;border-radius:12px;font-size:13px;color:#8A5A00;line-height:1.5;
+  }
+  .note::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#8A5A00;background:#FFF1CC;padding:2px 7px;border-radius:6px;vertical-align:middle;margin-left:6px}
+
+  /* 버튼 */
+  .btn{
+    display:flex;align-items:center;justify-content:center;width:100%;height:56px;
+    border:0;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;
+    transition:transform .1s,background .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-secondary{background:var(--blue-bg);color:var(--blue)}
+  .btn-row{display:grid;gap:10px;margin-top:28px}
+
+  /* 히어로 */
+  .hero{padding-top:36px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+    color:var(--text2);background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(3,178,108,.18)}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero-visual{
+    margin-top:32px;border-radius:24px;background:linear-gradient(160deg,#E8F3FF 0%,#F4F9FF 100%);
+    padding:22px 20px 0;overflow:hidden;
+  }
+  .phone{
+    background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 24px rgba(49,130,246,.12);
+    padding:18px 16px 22px;max-width:270px;margin:0 auto;
+  }
+  .phone .bar{height:6px;width:40px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+  .ph-title{height:14px;width:70%;background:var(--text);border-radius:4px;margin-bottom:8px}
+  .ph-line{height:9px;background:var(--line);border-radius:4px;margin-bottom:6px}
+  .ph-line.s{width:55%}
+  .ph-card{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px;margin-top:12px}
+  .ph-ico{width:30px;height:30px;border-radius:9px;background:var(--blue-bg);flex:none}
+  .ph-btn{height:34px;border-radius:10px;background:var(--blue);margin-top:14px}
+
+  /* 신뢰 포인트 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .stat{background:var(--card);border-radius:18px;padding:20px 18px}
+  .stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--text)}
+  .stat b small{font-size:16px;font-weight:700;margin-left:1px}
+  .stat span{font-size:14px;color:var(--text2)}
+  .checks{list-style:none;margin-top:24px;display:grid;gap:14px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--text)}
+  .checks li p{color:var(--text2);font-size:14px;margin-top:2px}
+  .ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue-bg);display:grid;place-items:center;margin-top:1px}
+  .ck svg{width:13px;height:13px}
+
+  /* 서비스 카드 */
+  .cards{display:grid;gap:12px;margin-top:28px}
+  .card{background:var(--card);border-radius:var(--radius);padding:24px 22px}
+  .card-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
+  .card-ico svg{width:24px;height:24px}
+  .card h3{font-size:19px;font-weight:700;letter-spacing:-.3px}
+  .card p{font-size:15px;color:var(--text2);margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font-size:13px;font-weight:600;color:var(--text2);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+  /* 제작 과정 */
+  .steps{list-style:none;margin-top:28px;position:relative}
+  .step{display:flex;gap:16px;position:relative;padding-bottom:28px}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--line)}
+  .step-num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center}
+  .step h3{font-size:18px;font-weight:700;margin-top:7px}
+  .step p{font-size:15px;color:var(--text2);margin-top:4px}
+  .step .when{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-bg);padding:3px 9px;border-radius:7px}
+
+  /* 가격 */
+  .prices{display:grid;gap:12px;margin-top:28px}
+  .price{border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 22px;position:relative;background:#fff}
+  .price.best{border-color:var(--blue);box-shadow:0 6px 24px rgba(49,130,246,.12)}
+  .price .ribbon{position:absolute;top:-12px;left:22px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .price h3{font-size:16px;font-weight:700;color:var(--text2)}
+  .price .amount{font-size:30px;font-weight:800;letter-spacing:-.8px;margin-top:4px}
+  .price .amount small{font-size:16px;font-weight:600;color:var(--text2);margin-left:2px}
+  .price .desc{font-size:14px;color:var(--text3);margin-top:2px}
+  .price ul{list-style:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
+  .price li{font-size:15px;color:var(--text2);padding-left:22px;position:relative}
+  .price li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+  .price-extra{margin-top:14px;font-size:14px;color:var(--text2);background:var(--card);border-radius:14px;padding:14px 16px}
+
+  /* FAQ */
+  .faq{margin-top:24px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;padding:20px 32px 20px 0;font-size:16px;font-weight:600;position:relative;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q.";color:var(--blue);font-weight:800;margin-right:6px}
+  .faq summary::after{
+    content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;
+    border-right:2px solid var(--text3);border-bottom:2px solid var(--text3);transform:rotate(45deg);transition:transform .2s;
+  }
+  .faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+  .faq .a{font-size:15px;color:var(--text2);padding:0 4px 20px 0}
+
+  /* 문의 */
+  .contact-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .quick{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px}
+  .quick b{font-size:15px}
+  .quick span{font-size:13px;color:var(--text3)}
+  form{margin-top:28px;display:grid;gap:18px}
+  label{display:block;font-size:14px;font-weight:600;color:var(--text2);margin-bottom:8px}
+  .field input,.field textarea{
+    width:100%;border:0;background:var(--bg);border-radius:14px;padding:16px;font-size:16px;outline:none;
+    border:2px solid transparent;transition:border-color .15s,background .15s;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--blue);background:#fff}
+  .field textarea{min-height:120px;resize:vertical}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label{
+    margin:0;text-align:center;padding:13px 4px;border-radius:12px;background:var(--bg);
+    font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;border:2px solid transparent;transition:all .15s;
+  }
+  .seg input:checked + label{background:var(--blue-bg);color:var(--blue);border-color:var(--blue)}
+  .seg input:focus-visible + label{outline:2px solid var(--blue);outline-offset:2px}
+  .agree{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text2)}
+  .agree input{width:20px;height:20px;accent-color:var(--blue)}
+  .agree label{margin:0;font-weight:500}
+  .form-hint{font-size:13px;color:var(--text3);text-align:center}
+
+  /* 푸터 */
+  footer{background:var(--card);padding:36px var(--pad) 40px;font-size:13px;color:var(--text3);line-height:1.8}
+  footer .logo{font-size:16px;color:var(--text2);margin-bottom:14px}
+  footer .logo-mark{width:22px;height:22px;border-radius:7px;background:var(--text3)}
+  footer .logo-mark span{width:9px;height:2px;box-shadow:0 -4px 0 #fff,0 4px 0 #fff}
+  footer nav{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;font-weight:600;color:var(--text2)}
+  footer .disclaimer{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+  /* 하단 고정 CTA */
+  .cta-bar{
+    position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:30;
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0));
+  }
+  @media (min-width:520px){ .cta-bar{bottom:24px;padding-bottom:16px;border-radius:0 0 28px 28px} }
+  .cta-bar .btn{box-shadow:0 6px 20px rgba(49,130,246,.3)}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:rgba(25,31,40,.92);color:#fff;padding:14px 20px;border-radius:14px;font-size:15px;font-weight:600;
+    transition:all .25s;z-index:40;width:max-content;max-width:calc(100% - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 스크롤 등장 */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar" id="topbar">
+    <a href="#top" class="logo" aria-label="반듯랩 홈"><span class="logo-mark"><span></span></span>반듯랩</a>
+    <a href="#contact" class="link">무료 상담</a>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="hero-badge"><span class="dot"></span>이번 달 상담 가능해요</div>
+      <h1>홈페이지,<br><em>반듯하게</em><br>만들어 드릴게요</h1>
+      <p class="lead">작은 가게부터 회사 소개까지.<br>휴대폰에서 먼저 보기 좋게, 처음부터 끝까지 함께해요.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">무료로 상담받기</a>
+        <a href="#price" class="btn btn-secondary">가격부터 볼게요</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="bar"></div>
+          <div class="ph-title"></div>
+          <div class="ph-line"></div>
+          <div class="ph-line s"></div>
+          <div class="ph-card"><div class="ph-ico"></div><div style="flex:1"><div class="ph-line" style="margin:0 0 5px"></div><div class="ph-line s" style="margin:0"></div></div></div>
+          <div class="ph-card"><div class="ph-ico"></div><div style="flex:1"><div class="ph-line" style="margin:0 0 5px"></div><div class="ph-line s" style="margin:0"></div></div></div>
+          <div class="ph-btn"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 신뢰 포인트 -->
+    <section class="reveal" id="trust">
+      <p class="eyebrow">왜 반듯랩인가요</p>
+      <h2>맡기고 나서도<br>마음 편하시도록</h2>
+      <div class="stats">
+        <div class="stat"><b>320<small>곳+</small></b><span>함께한 고객사</span></div>
+        <div class="stat"><b>98<small>%</small></b><span>재의뢰·추천 비율</span></div>
+        <div class="stat"><b>2<small>주</small></b><span>평균 제작 기간</span></div>
+        <div class="stat"><b>1<small>시간</small></b><span>평일 평균 답변 시간</span></div>
+      </div>
+      <p class="note">위 실적 수치는 페이지 구성을 보여드리기 위한 임시 예시예요. 실제 수치로 바꿔서 사용해 주세요.</p>
+      <ul class="checks">
+        <li><span class="ck"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3182F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>견적은 받아보고 정하셔도 돼요<p>상담과 견적은 무료예요. 부담 없이 비교해 보세요.</p></div></li>
+        <li><span class="ck"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3182F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>추가 비용 없이 투명하게 안내해요<p>계약 전에 작업 범위와 금액을 모두 보여드려요.</p></div></li>
+        <li><span class="ck"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#3182F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>만든 사람이 끝까지 챙겨요<p>담당자가 바뀌지 않고, 오픈 후에도 같은 분이 도와드려요.</p></div></li>
+      </ul>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 서비스 -->
+    <section class="reveal" id="service">
+      <p class="eyebrow">서비스</p>
+      <h2>필요하신 만큼만<br>골라서 맡기세요</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-ico" style="background:#E8F3FF"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#3182F6" stroke-width="2"/><path d="M3 9h18" stroke="#3182F6" stroke-width="2"/><circle cx="6.5" cy="6.5" r=".9" fill="#3182F6"/><circle cx="9" cy="6.5" r=".9" fill="#3182F6"/></svg></div>
+          <h3>모바일 웹사이트 제작</h3>
+          <p>회사와 가게를 제대로 소개하는 여러 페이지짜리 사이트를 만들어요. 휴대폰과 PC 모두에서 반듯하게 보여요.</p>
+          <div class="chips"><span class="chip">반응형</span><span class="chip">검색 노출 기본 설정</span><span class="chip">관리자 페이지</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" style="background:#E5F8EF"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-6 4 3 7-9" stroke="#03B26C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h5v5" stroke="#03B26C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>홍보 페이지</h3>
+          <p>이벤트, 신제품, 광고용 한 장짜리 페이지예요. 보는 분이 바로 문의하고 신청하도록 흐름을 설계해요.</p>
+          <div class="chips"><span class="chip">빠른 제작</span><span class="chip">신청 폼 연동</span><span class="chip">광고 전환 추적</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" style="background:#FFF4E0"><svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z" stroke="#FE9800" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <h3>유지보수</h3>
+          <p>문구 수정, 사진 교체, 오류 점검까지 매달 챙겨드려요. 이미 있는 사이트도 맡기실 수 있어요.</p>
+          <div class="chips"><span class="chip">월 정기 관리</span><span class="chip">보안·백업</span><span class="chip">급한 수정 대응</span></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 제작 과정 -->
+    <section class="reveal" id="process">
+      <p class="eyebrow">제작 과정</p>
+      <h2>딱 4단계면<br>내 홈페이지가 생겨요</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><div><h3>무료 상담</h3><p>어떤 사이트가 필요하신지 편하게 말씀해 주세요. 정리가 안 되어 있어도 괜찮아요.</p><span class="when">1일 이내</span></div></li>
+        <li class="step"><span class="step-num">2</span><div><h3>기획·견적 확정</h3><p>페이지 구성과 금액을 한눈에 보여드려요. 확인하시고 마음에 드시면 시작해요.</p><span class="when">2~3일</span></div></li>
+        <li class="step"><span class="step-num">3</span><div><h3>디자인·개발</h3><p>시안을 먼저 보여드리고, 의견을 반영해 다듬어요. 진행 상황은 수시로 공유해 드려요.</p><span class="when">1~3주</span></div></li>
+        <li class="step"><span class="step-num">4</span><div><h3>오픈·사후 관리</h3><p>도메인 연결부터 오픈까지 챙겨드려요. 오픈 후 한 달 동안은 수정이 무료예요.</p><span class="when">오픈 후 30일 무료 수정</span></div></li>
+      </ol>
+      <p class="note">단계별 기간과 무료 수정 기간은 예시예요. 실제 운영 기준에 맞게 바꿔 주세요.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 가격 -->
+    <section class="reveal" id="price">
+      <p class="eyebrow">가격 안내</p>
+      <h2>처음부터<br>숨김 없이 알려드려요</h2>
+      <p class="sub">부가세 별도 기준이에요. 정확한 금액은 상담 후 견적서로 안내해 드려요.</p>
+      <div class="prices">
+        <article class="price">
+          <h3>모바일 웹사이트 제작<span class="tag">오픈 특가</span></h3>
+          <p class="amount">30<small>만 원</small></p>
+          <p class="desc">휴대전화로 보기 좋은 한 장짜리 가게·회사 소개 사이트</p>
+          <ul><li>모바일 우선 디자인 1종</li><li>문의·신청 폼 연결</li><li>수정 2회 포함</li></ul>
+        </article>
+        <article class="price">
+          <h3>유지보수<span class="tag">오픈 특가</span></h3>
+          <p class="amount">월 3<small>만 원부터</small></p>
+          <p class="desc">이미 있는 사이트도 가능해요</p>
+          <ul><li>월 5건 이내 내용 수정</li><li>정기 점검·백업</li><li>평일 당일 대응</li></ul>
+        </article>
+      </div>
+      <p class="note">오픈 특가로 진행 중이에요. 포트폴리오 사용에 동의해 주시면 이 가격으로 제작해 드려요.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FAQ -->
+    <section class="reveal" id="faq">
+      <p class="eyebrow">자주 묻는 질문</p>
+      <h2>궁금한 점,<br>미리 답해 드릴게요</h2>
+      <div class="faq">
+        <details><summary>아직 뭘 만들지 정하지 못했어요. 상담해도 되나요?</summary><p class="a">그럼요. 하시는 일과 고민만 말씀해 주시면, 어떤 사이트가 맞을지 같이 정리해 드려요. 상담은 무료예요.</p></details>
+        <details><summary>제작 기간은 얼마나 걸리나요?</summary><p class="a">랜딩페이지는 보통 1주 안팎, 홈페이지는 2~4주 정도 걸려요. 자료가 빨리 준비될수록 더 빨라져요.</p></details>
+        <details><summary>견적보다 비용이 더 나오지는 않나요?</summary><p class="a">계약 전에 작업 범위를 확정하고, 그 안에서는 추가 비용을 받지 않아요. 범위가 바뀔 땐 진행 전에 꼭 먼저 여쭤봐요.</p></details>
+        <details><summary>사진이나 글은 제가 준비해야 하나요?</summary><p class="a">갖고 계신 자료를 주시면 다듬어 드리고, 없으시면 문구 작성과 무료 이미지 선정도 도와드려요.</p></details>
+        <details><summary>오픈 후에 제가 직접 수정할 수 있나요?</summary><p class="a">네, 공지나 게시물 같은 내용은 관리자 페이지에서 직접 바꾸실 수 있어요. 사용법도 따로 알려드려요.</p></details>
+        <details><summary>다른 곳에서 만든 사이트도 유지보수 되나요?</summary><p class="a">대부분 가능해요. 먼저 사이트 상태를 무료로 확인해 보고, 관리 가능한 범위를 안내해 드릴게요.</p></details>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 문의 -->
+    <section class="reveal" id="contact">
+      <p class="eyebrow">문의하기</p>
+      <h2>편하게 남겨 주시면<br>먼저 연락드릴게요</h2>
+      <p class="sub">평일 오전 10시부터 오후 6시까지 순서대로 연락드려요.</p>
+      <div class="contact-quick">
+        <a class="quick" href="tel:0200000000"><b>전화 상담</b><span>02-000-0000 (예시)</span></a>
+        <a class="quick" href="mailto:hello@bandeutlab.example"><b>이메일</b><span>hello@bandeutlab.example</span></a>
+      </div>
+      <form id="contactForm" novalidate>
+        <div>
+          <label>어떤 게 필요하세요?</label>
+          <div class="seg" role="radiogroup">
+            <input type="radio" name="type" id="t1" value="홈페이지" checked><label for="t1">홈페이지</label>
+            <input type="radio" name="type" id="t2" value="랜딩페이지"><label for="t2">랜딩페이지</label>
+            <input type="radio" name="type" id="t3" value="유지보수"><label for="t3">유지보수</label>
+          </div>
+        </div>
+        <div class="field"><label for="name">성함 또는 회사명</label><input id="name" name="name" placeholder="예) 반듯카페 김반듯" autocomplete="name" required></div>
+        <div class="field"><label for="phone">연락처</label><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required></div>
+        <div class="field"><label for="msg">남기실 말씀 <span style="color:var(--text3);font-weight:500">(선택)</span></label><textarea id="msg" name="msg" placeholder="하시는 일, 원하시는 일정이나 예산 등을 편하게 적어 주세요."></textarea></div>
+        <div class="agree"><input type="checkbox" id="agree" required><label for="agree">상담을 위한 개인정보 수집·이용에 동의해요</label></div>
+        <button type="submit" class="btn btn-primary">상담 신청하기</button>
+        <p class="form-hint">지금은 예시 폼이라 실제로 전송되지는 않아요.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo"><span class="logo-mark"><span></span></span>반듯랩</div>
+    <nav><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#price">가격</a><a href="#faq">FAQ</a><a href="#contact">문의</a></nav>
+    <p>상호 반듯랩 · 대표 홍길동(예시)<br>사업자등록번호 000-00-00000(예시)<br>서울특별시 ○○구 ○○로 00 (예시 주소)<br>hello@bandeutlab.example · 02-000-0000</p>
+    <p class="disclaimer">이 페이지의 실적 수치, 가격, 연락처, 사업자 정보는 모두 임시 예시예요. 실제 정보로 바꾼 뒤 공개해 주세요.<br>© 2026 반듯랩. All rights reserved.</p>
+  </footer>
+
+  <div class="cta-bar"><a href="#contact" class="btn btn-primary" id="ctaBtn">무료로 상담받기</a></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+  // 상단 바 그림자
+  const topbar = document.getElementById('topbar');
+  addEventListener('scroll', () => topbar.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+  // 스크롤 등장
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 문의 섹션이 보이면 하단 CTA 문구 바꾸기
+  const cta = document.getElementById('ctaBtn');
+  const contact = document.getElementById('contact');
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting){ cta.textContent = '상담 신청하기'; cta.onclick = ev => { ev.preventDefault(); document.querySelector('#contactForm button[type=submit]').click(); }; }
+    else { cta.textContent = '무료로 상담받기'; cta.onclick = null; }
+  }, {threshold:.25}).observe(contact);
+
+  // 토스트
+  const toast = document.getElementById('toast');
+  let tt;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2600); }
+
+  // 폼 (예시 – 전송하지 않음)
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.name.value.trim()) { f.name.focus(); return showToast('성함 또는 회사명을 알려 주세요'); }
+    if (!/^[0-9\-\s]{9,}$/.test(f.phone.value.trim())) { f.phone.focus(); return showToast('연락처를 확인해 주세요'); }
+    if (!document.getElementById('agree').checked) return showToast('개인정보 수집에 동의해 주세요');
+    showToast('신청이 접수됐어요! 곧 연락드릴게요 (예시)');
+    f.reset();
+  });
+</script>
+</body>
+</html>
